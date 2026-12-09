@@ -103,7 +103,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);fl
 </style>
 <div id="prog"></div><nav><div class="wrap">
   <a class="logo" href="#top"><b>BUA</b> Bagus Unggul Abadi</a>
-  <div class="links scroll">
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <div class="links scroll" id="menu">
     <a href="#apps">Portfolio</a><a href="#experience">Experience</a><a href="#certs">Certification</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
@@ -373,6 +374,56 @@ footer{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff;position:re
   <p class="fine">© 2026 Bagus Unggul Abadi</p>
 </div></footer>
 
+<style>
+/* ===== mobile polish ===== */
+.burger{display:none}
+@media(max-width:760px){
+ nav .wrap{flex-wrap:nowrap;padding:10px 16px;position:relative}
+ .logo{font-size:15px}.logo b{width:30px;height:30px;font-size:11px}
+ .burger{display:grid;place-content:center;gap:5px;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+ .burger i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+ .burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .burger[aria-expanded=true] i:nth-child(2){opacity:0}
+ .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .links{position:absolute;top:100%;left:0;right:0;margin:0;width:auto;flex-direction:column;gap:2px;padding:8px 12px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(0,0,0,.25);overflow:visible;
+  opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+ .links.open{opacity:1;transform:none;pointer-events:auto}
+ .links a{padding:13px 14px;font-size:16px;border-radius:10px}
+ .hero{padding-top:26px}
+ .tag{font-size:12px;gap:8px}
+ .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .cta .btn{justify-content:center;padding:0 12px;font-size:14px;min-height:48px}
+ .photo .spark,.photo .ring.r2{display:none}
+ .photo .ring{left:2%;right:2%}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .facts b{font-size:24px}.facts span{font-size:12.5px;line-height:1.35;display:block}
+ .apps{gap:28px}
+ .app{flex-direction:column!important}
+ .app .scr{width:100%!important;height:132px;flex:none}
+ .app .abody{padding:16px!important}
+ .app .demo span{width:100%;justify-content:space-between}
+ .app .demo code{flex:1;text-align:center}
+ .exp{padding:0 2px}
+ .tl{padding-left:22px}
+ .tl .job::after{left:-22px}.job::before{left:-18px!important}
+ .job{padding:22px 6px 8px!important;gap:6px}
+ .job:hover{background:none}
+ .job ul{padding-left:16px}
+ #experience .xdeco{opacity:.35}
+ .edu{padding:20px}.edu .gpa{margin-left:0}
+ .cg{gap:10px}.cert{padding:14px 16px}
+ .sbox{padding:18px}
+ .cl a,.cl div{padding:12px 14px;gap:12px}
+ .cl a>span,.cl div>span{min-width:0;overflow-wrap:anywhere;font-size:15px}
+ .copy{flex:none}
+}
+@media(max-width:380px){
+ .hero h1{font-size:30px}
+ .role{font-size:13px}
+ .cta{grid-template-columns:1fr}
+ .facts span{font-size:12px}
+}
+</style>
 <script>
 {
 const APPS=[
@@ -426,6 +477,11 @@ if('IntersectionObserver' in window){
  els.forEach(e=>io.observe(e));
 }else els.forEach(e=>e.classList.add('in'));
 setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')}),2500);
+/* mobile menu */
+const bg=document.getElementById('burger'),mn=document.getElementById('menu');
+bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
+document.addEventListener('click',e=>{if(!e.target.closest('nav')){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
 /* ===== motion kit JS ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const h1=document.querySelector('h1.split');

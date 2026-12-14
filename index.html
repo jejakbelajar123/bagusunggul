@@ -125,6 +125,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);fl
 .b1{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;box-shadow:0 10px 24px -10px rgba(234,88,12,.7)}
 
 .b2{border-color:var(--line);color:var(--ink)}
+.b3{color:var(--deep);background:#fff1e6;border-color:#fed7aa}.b3:hover{background:#ffe4cc}
 .photo{position:relative;justify-self:end;margin-right:clamp(-40px,-2vw,0px);width:min(100%,400px);align-self:end;aspect-ratio:1/1.08;isolation:isolate;display:flex;align-items:flex-end;justify-content:center}
 .photo .disc{position:absolute;left:5%;right:5%;bottom:0;top:12%;border-radius:999px 999px 0 0;background:radial-gradient(90% 60% at 50% 18%,#fdba74 0,#f97316 45%,#c2410c 100%);box-shadow:0 30px 70px -20px rgba(234,88,12,.55);z-index:-1}
 .photo .disc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.6px) 0 0/16px 16px;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
@@ -147,6 +148,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);fl
     <div class="cta">
       <a class="btn b1" href="#apps">See my web apps →</a>
       <a class="btn b2" href="#contact">Contact me</a>
+      <a class="btn b3" href="https://bagusunggul.vercel.app/CV-Bagus-Unggul-Abadi.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download CV &amp; attachments (PDF)</a>
     </div>
   </div>
   <div class="photo">
@@ -365,6 +367,7 @@ footer{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff;position:re
   <div class="ct">
     <div><h2>Let's work safely together.</h2><p>Available for HSE Officer, Safety Officer and HSE Staff roles across Batam, Kepulauan Riau and project sites.</p></div>
     <div class="cl">
+      <a href="https://bagusunggul.vercel.app/CV-Bagus-Unggul-Abadi.pdf" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg><span><small>CV &amp; attachments · PDF, 21 pages</small>Download CV</span></a>
       <a href="mailto:bagusunggulabadi@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small>bagusunggulabadi@gmail.com</span><button class="copy" data-c="bagusunggulabadi@gmail.com">Copy</button></a>
       <a href="https://wa.me/6281371951811"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Phone / WhatsApp</small>0813 7195 1811</span><button class="copy" data-c="081371951811">Copy</button></a>
       <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Location</small>Batu Ampar, Kota Batam</span></div>
@@ -392,6 +395,7 @@ footer{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff;position:re
  .tag{font-size:12px;gap:8px}
  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .cta .btn{justify-content:center;padding:0 12px;font-size:14px;min-height:48px}
+ .cta .b3{grid-column:1/-1}
  .photo .spark,.photo .ring.r2{display:none}
  .photo .ring{left:2%;right:2%}
  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
